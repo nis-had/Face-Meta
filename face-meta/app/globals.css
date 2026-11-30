@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-forest-700: #234B3A;
+  --color-forest-800: #1B3A2D;
+  --color-sage-400: #A3B18A;
+  --color-sage-100: #E4E9DA;
+  --color-ivory-100: #F5F1EB;
+  --color-white: #FFFFFF;
+  --color-charcoal-900: #252525;
+  --color-ink-600: #5B5B55;
+  --color-hairline: #DDD7CC;
+  --color-amber-500: #C9973F;
+  --color-terracotta-600: #B5543C;
+  --color-success-600: #4F7A56;
+
+  --bg-page: var(--color-ivory-100);
+  --bg-card: var(--color-white);
+  --bg-sage: var(--color-sage-400);
+  --bg-sage-subtle: var(--color-sage-100);
+  --text-primary: var(--color-charcoal-900);
+  --text-secondary: var(--color-ink-600);
+  --border-hairline: var(--color-hairline);
+
+  --shadow-1: 0 2px 8px rgba(37, 37, 37, 0.06);
+  --shadow-2: 0 12px 32px rgba(37, 37, 37, 0.12);
+  --radius-chip: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-sheet: 16px;
+}
+
+[data-theme="dark"] {
+  --bg-page: #181C19;
+  --bg-card: #202622;
+  --bg-sage: #2E3B32;
+  --bg-sage-subtle: #252E28;
+  --text-primary: #F2EFE9;
+  --text-secondary: #B4B2A9;
+  --border-hairline: #343C36;
+  --color-forest-700: #3A735A;
+  --color-forest-800: #2E5D48;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, .font-editorial {
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-weight: 500;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-forest-700);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes sageShimmer {
+  0% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+  100% { opacity: 0.55; }
+}
+
+.skeleton-sage {
+  background-color: var(--color-sage-100);
+  animation: sageShimmer 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .skeleton-sage { animation: none; opacity: 0.75; }
+}

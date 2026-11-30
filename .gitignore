@@ -1,0 +1,25 @@
+
+# Dependencies
+**/node_modules/
+
+# Next.js generated files
+**/.next/
+
+# Build output
+**/out/
+**/build/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Environment variables and secrets
+**/.env
+**/.env.*
+!**/.env.example
