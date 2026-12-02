@@ -14,10 +14,13 @@ export function Preloader() {
     if (seen) return;
 
     setVisible(true);
-    sessionStorage.setItem("fm_preloader_seen", "1");
 
     const fadeTimer = setTimeout(() => setFading(true), 850);
-    const removeTimer = setTimeout(() => setVisible(false), 1200);
+    // Mark as seen only on completion: Strict Mode runs this effect twice in dev.
+    const removeTimer = setTimeout(() => {
+      sessionStorage.setItem("fm_preloader_seen", "1");
+      setVisible(false);
+    }, 1200);
 
     return () => {
       clearTimeout(fadeTimer);

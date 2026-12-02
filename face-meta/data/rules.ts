@@ -340,7 +340,9 @@ export function generateRoutinePlan(
       order: 3,
       slot: "moisturise",
       category: "Lightweight Barrier Gel-Lotion",
-      keyIngredients: ["Ceramides", "Niacinamide (2%)", "Allantoin"],
+      keyIngredients: avoidNiacinamide
+        ? ["Ceramides", "Allantoin"]
+        : ["Ceramides", "Niacinamide (2%)", "Allantoin"],
       reason:
         "Replenishes overnight water loss while keeping congestion-prone zones balanced.",
       howToUse: "Apply evenly across face and neck as your final evening step.",
